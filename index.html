@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Apex</title>
+<meta name="claude:search" content="Simulador de corrida de Fórmula em 3D, jogável no navegador, com um circuito florestal, física por roda, pneus que aquecem e gastam, quatro câmeras, telemetria, som sintetizado e salas on-line por código.">
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,500;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f4f7f2;--glass:rgba(12,28,24,.72);--hot:#ffcf2e;box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#12231f;color:var(--ink);font:500 14px Saira,sans-serif}
+canvas{display:block}
+.p{position:fixed;background:var(--glass);padding:8px 12px;border-left:3px solid var(--hot)}
+#tempos{top:calc(10px + env(safe-area-inset-top,0px));left:10px}
+#mapa{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:130px;height:130px;background:var(--glass)}
+#dash{left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center;width:230px}
+#vel{font:italic 800 46px/1 Saira,sans-serif}
+#rpm{height:6px;background:var(--hot);width:0}
+#menu{top:150px;right:10px;font-size:12px}
+select,button{font:inherit;color:var(--ink);background:var(--glass);border:1px solid #8aa;padding:4px 8px}
+#toque{display:none}
+#sala{top:calc(112px + env(safe-area-inset-top,0px));left:10px;font-size:12px;max-width:240px}
+input{font:inherit;width:72px;text-transform:uppercase;color:var(--ink);background:var(--glass);border:1px solid #8aa;padding:4px}#players{white-space:pre-line}
+@media(pointer:coarse){#toque{display:block}#toque button{position:fixed;width:64px;height:60px;bottom:calc(110px + env(safe-area-inset-bottom,0px));touch-action:none;user-select:none}}
+</style></head><body>
+<div class="p" id="tempos"></div><canvas id="mapa" width="260" height="260"></canvas>
+<div class="p" id="menu">WASD ou setas: pilotar<br>C: câmera, R: voltar à pista<br>1 2 3: trocar pneus, M: som<br>
+PS4: R2 acelera, L2 freio/ré<br>Analógico: direção, △ câmera<br>L1/R1: pneus, □ som<br>Options: voltar à pista<br><span id="pad"></span><br>
+<select id="q" aria-label="Qualidade"><option>LOW</option><option selected>HIGH</option><option>ULTRA</option></select></div>
+<div class="p" id="sala"><input id="code" placeholder="Código" maxlength="12" aria-label="Código da sala"> <button id="entrar">Entrar</button> <button id="criar">Criar sala</button><div id="net">Conectando…</div><div id="players"></div></div>
+<div class="p" id="dash"><div id="rpm"></div><div id="vel">0</div><div id="info"></div></div>
+<div id="toque"><button data-k="a" style="left:10px">◀</button><button data-k="d" style="left:82px">▶</button><button data-k="s" style="right:82px">Freio</button><button data-k="w" style="right:10px">Gás</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/engine.js"></script><script src="js/track.js"></script><script src="js/scenery.js"></script><script src="js/model.js"></script><script src="js/vehicle.js"></script><script src="js/audio.js"></script><script src="js/net.js"></script><script src="js/gamepad.js"></script><script src="js/main.js"></script>
+</body></html>
